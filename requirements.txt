@@ -1,0 +1,11 @@
+# wajib
+python-pptx
+pillow
+numpy
+lxml
+# opsional: grafik, kode QR, rumus LaTeX (rumus juga membutuhkan pdflatex)
+matplotlib
+segno
+pymupdf
+# opsional: menghapus latar foto (unduhan besar), hilangkan tanda pagar bila perlu
+# rembg[cpu]

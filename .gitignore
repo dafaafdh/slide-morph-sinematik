@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.skill
+contoh/aset/olah/
+~$*
+.DS_Store
+Thumbs.db
