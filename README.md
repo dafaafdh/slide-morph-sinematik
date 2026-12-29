@@ -2,9 +2,9 @@
 
 Skill untuk Claude dan AI lain yang membuat presentasi PowerPoint dengan transisi seperti gerakan kamera. Hasilnya file `.pptx` biasa yang bisa disunting di PowerPoint.
 
-[![Demo: kamera bergeser antarslide, ikan melintas di depan layar, kartu dan batang bergerak](docs/media/demo.webp)](docs/media/demo.mp4)
+[![Demo: kamera bergeser antarslide, ikan melintas di depan layar, kartu dan batang bergerak](docs/media/demo.webp)](https://dafaafdh.github.io/slide-morph-sinematik/media/demo.mp4)
 
-*Klik gambar untuk membuka video lengkap. Semua angka pada contoh hanya ilustrasi.*
+*Klik gambar untuk memutar video lengkap. Semua angka pada contoh hanya ilustrasi.*
 
 [**Unduh skill**](https://github.com/dafaafdh/slide-morph-sinematik/releases/latest) · [Contoh PPT terumbu karang](contoh/terumbu-karang.pptx) · [Contoh PPT galeri komponen](contoh/galeri.pptx) · [English summary](#english-summary)
 
@@ -25,7 +25,7 @@ Skill untuk Claude dan AI lain yang membuat presentasi PowerPoint dengan transis
 
 ### Galeri komponen
 
-[![Demo komponen: rumus, grafik, diagram alir, laptop, dan garis waktu](docs/media/galeri.webp)](docs/media/galeri.mp4)
+[![Demo komponen: rumus, grafik, diagram alir, laptop, dan garis waktu](docs/media/galeri.webp)](https://dafaafdh.github.io/slide-morph-sinematik/media/galeri.mp4)
 
 ## Memasang
 
