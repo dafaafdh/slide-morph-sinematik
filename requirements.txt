@@ -3,6 +3,7 @@ python-pptx
 pillow
 numpy
 lxml
+pywin32; sys_platform == "win32"
 # opsional: grafik, kode QR, rumus LaTeX (rumus juga membutuhkan pdflatex)
 matplotlib
 segno

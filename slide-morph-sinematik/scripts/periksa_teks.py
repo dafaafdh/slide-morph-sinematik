@@ -26,21 +26,37 @@ TIGA = re.compile(r"\b[\w-]+, [\w-]+,? (?:dan|serta|and) [\w-]+\b")
 FAKTA = re.compile(r"\d|\[isi:|(?<=[a-z,] )[A-Z][\w-]+|\b[A-Z]{2,}\b|\b(?:satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|belas|puluh|ratus|ribu|juta|setengah|sepertiga|seperempat|half|one|two|three|four|five|six|seven|eight|nine|ten|dozen|hundred|thousand|million)\b", re.M)
 
 
+KUNCI = "bagian detik sub susunan sumber foto layar grafik rumus kolom tombol lewati lampiran catatan".split()
+
+
+def baca_naskah(f):
+    """naskah.md -> (kepala, [slide]). Dipakai juga oleh rakit.py, jadi hanya ada satu aturan format."""
+    s = open(f, encoding="utf-8-sig").read(); s = re.sub(r"^```\w*\s*$", "", s, flags=re.M); B = re.split(r"^##(?!#) *", s, flags=re.M); kepala, S = {}, []
+    for l in B[0].splitlines():
+        m = re.match(r"\s*([A-Za-z ]+?) *: *(.*)$", l)
+        if m: kepala[m[1].lower()] = m[2].strip()
+    for b in B[1:]:
+        L = b.strip().splitlines(); v = dict(no=len(S)+1, judul=L[0].strip() if L else "", isi=[], tabel=[], asing=[]); di = False
+        for l in L[1:]:
+            l = l.strip(); m = re.match(r"([A-Za-z ]{3,12}?) *: *(.*)$", l); k = m and {"note": "catatan", "notes": "catatan"}.get(m[1].lower(), m[1].lower())
+            if k in KUNCI: v[k] = m[2].strip(); di = k == "catatan"
+            elif re.match(r"\|.*\|$", l):
+                r = [t.strip() for t in l.strip("|").split("|")]; di = False
+                if not all(re.fullmatch(r":?-+:?", t) for t in r): v["tabel"].append(r)
+            elif re.match(r"[-*] |\d+\. ", l): v["isi"].append([t.strip() for t in re.sub(r"^(?:[-*]|\d+\.) +", "", l).split("|") if t.strip()]); di = False
+            elif l and di: v["catatan"] += " "+l
+            elif l and not l.startswith(("#", "---", "<!--")): v["asing"].append(l)
+        S.append(v)
+    return kepala, S
+
+
 def dari_md(f):
     """-> [(nomor, judul, sub, [teks lain], catatan)]"""
-    S = []
-    for b in re.split(r"^## +", open(f, encoding="utf-8-sig").read(), flags=re.M)[1:]:
-        L = b.strip().splitlines(); sub, isi, cat, di = "", [], "", False
-        for l in L[1:]:
-            l = l.strip()
-            if re.match(r"(?:catatan|notes?) *:", l, re.I): cat, di = l.split(":", 1)[1].strip(), True
-            elif re.match(r"(?:detik|bagian|sumber|foto|susunan) *:", l, re.I): di = False  # keterangan perakitan, bukan teks slide
-            elif re.match(r"sub *:", l, re.I): sub, di = l.split(":", 1)[1].strip(), False
-            elif re.match(r"[-*] |\d+\. ", l): isi += [t.strip() for t in re.sub(r"^(?:[-*]|\d+\.) +", "", l).split("|") if t.strip()]; di = False
-            elif l and di: cat += " "+l
-            elif l and not l.startswith("#"): isi.append(l)
-        S.append((len(S)+1, L[0].strip(), sub, isi, cat))
-    return S
+    H = []
+    for v in baca_naskah(f)[1]:
+        sus = v.get("susunan", ""); isi = [t for r in v["isi"] for t in (r[1:] if sus == "foto" else r[:2] if sus == "waktu" else r) if t not in ("sorot", "kartu")]
+        H.append((v["no"], v["judul"], v.get("sub", ""), isi+v["asing"], v.get("catatan", "")))
+    return H
 
 
 def dari_pptx(f):
@@ -80,7 +96,9 @@ def periksa(S):
         if len(layar.split()) >= max(14, 4*len(isi)) and not FAKTA.search(layar): M.append((n, "tidak ada angka, nama, atau tempat di layar: isi dengan fakta atau hapus slide ini"))
         if BUKA.search(cat): M.append((n, "catatan dibuka dengan 'pada slide ini', mulai langsung dari isinya"))
         A, B = set(re.findall(r"\w{4,}", cat.lower())), set(re.findall(r"\w{4,}", (judul+" "+layar).lower()))
-        if len(A) >= 8 and len(A & B)/len(A) > .8: M.append((n, "catatan hanya membacakan slide, tambahkan hal yang tidak tertulis"))
+        ac, al = (set(re.findall(r"\d+(?:[.,]\d+)*", t)) for t in (cat, judul+" "+layar)); kc = [k for k in re.split(r"(?<=[.!?]) +", cat) if k]
+        if len(ac) >= 3 and ac <= al and len(kc) <= 3 and len(cat.split()) <= 35: M.append((n, "catatan hanya menyebut ulang angka di layar, tambahkan sebab, cara membaca, atau kejadian di baliknya"))
+        elif len(A) >= 8 and len(A & B)/len(A) > .8: M.append((n, "catatan hanya membacakan slide, tambahkan hal yang tidak tertulis"))
         tiga += bool(TIGA.search(layar+" "+cat))
         for k in re.split(r"(?<=[.!?]) +", cat):
             w = re.findall(r"\w+", k.lower())[:2]

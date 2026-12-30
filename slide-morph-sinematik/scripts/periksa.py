@@ -2,6 +2,7 @@
 import math, re, sys
 from collections import Counter
 from pptx import Presentation
+if len(sys.argv) < 2: sys.exit(__doc__)
 p = Presentation(sys.argv[1]); S = list(p.slides); W, H = p.slide_width, p.slide_height; ids = {s.slide_id: i for i, s in enumerate(S, 1)}; M = []
 kelihatan = lambda q: q.left is not None and 0 <= q.left+q.width/2 <= W and 0 <= q.top+q.height/2 <= H
 hias = re.compile(r"/(maskot|lintas|hiasan|foto latar|benang|objek)|dasar|^Latar"); detik = 0; sebelum = None

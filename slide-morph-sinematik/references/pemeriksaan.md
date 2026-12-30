@@ -9,14 +9,16 @@
 5. Semua tombol menuju slide yang benar, termasuk tombol lewati.
 6. Jumlah menit sesuai waktu yang tersedia.
 7. Tidak ada data pribadi yang belum disetujui: `python periksa.py hasil.pptx "kata yang dilarang"`.
-8. Transisi dilihat lewat `-Video` atau mode presentasi (F5).
+8. Transisi dilihat lewat `render.py ... video` atau mode presentasi (F5).
 
 `periksa.py` tidak melihat isi foto dan tidak menilai keindahan. Butir 2 tetap harus dilakukan dengan mata.
 
 ## Render
 
-- **Windows dengan PowerPoint:** `render.ps1`. Hasilnya persis seperti yang dilihat penonton. Tutup berkas yang sama di PowerPoint sebelum merakit ulang, karena berkas yang terbuka tidak bisa ditimpa.
-- **Mac atau Linux:** `soffice --headless --convert-to pdf hasil.pptx`, lalu `pdftoppm -r 90 -png hasil.pdf render/slide`, lalu `lembar.py render`. Susunan bisa diperiksa, tetapi huruf harus terpasang dan Morph tidak terlihat. Sampaikan bahwa transisi belum diuji.
+`python -X utf8 render.py hasil.pptx render` memilih sendiri alatnya. `render.py hasil.pptx render 3,7` hanya untuk slide itu, dan `render.py hasil.pptx render video` untuk melihat transisi.
+
+- **Windows dengan PowerPoint:** butuh `pip install pywin32`. Hasilnya persis seperti yang dilihat penonton. Tutup berkas yang sama di PowerPoint sebelum merakit ulang, karena berkas yang terbuka tidak bisa ditimpa.
+- **Mac atau Linux:** memakai LibreOffice dan `pip install pymupdf`. Susunan bisa diperiksa, tetapi huruf harus terpasang dan Morph tidak terlihat. Sampaikan bahwa transisi belum diuji.
 - Render hanya slide yang berubah. Merender seluruh deck setiap kali membuang waktu.
 
 ## Masalah yang sering muncul
@@ -33,7 +35,7 @@
 | Huruf berubah di komputer lain | Pasang hurufnya di sana, atau simpan dengan huruf tertanam. |
 | `gunting.py` galat path terlalu panjang | Atur `NUMBA_CACHE_DIR` ke folder pendek, misalnya `C:\nb`. |
 | Simbol ▶ membuat Python galat di Windows | Jalankan dengan `python -X utf8`. |
-| Skrip PowerShell ditolak | `powershell -ExecutionPolicy Bypass -File scripts\render.ps1 ...` hanya untuk satu perintah itu, setelah pengguna setuju. |
+| `PermissionError` saat merakit | Berkas .pptx sedang terbuka di PowerPoint. Tutup dulu, atau simpan dengan nama lain. |
 | Rumus gagal | `pdflatex` belum ada. Pasang TinyTeX atau MiKTeX, atau pakai `matplotlib` mathtext sebagai gambar. |
 
 ## Versi

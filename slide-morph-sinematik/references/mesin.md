@@ -1,5 +1,7 @@
 # Mesin slide: semua fungsi
 
+Hanya dibaca bila menulis kode slide sendiri. Untuk pekerjaan biasa cukup `naskah.md` dan `rakit.py`.
+
 Letak dan ukuran dalam inci pada kanvas 13,333 × 7,5. Titik (0, 0) di kiri atas.
 
 Isi: [Deck](#deck) · [Foto latar](#foto-latar) · [Tulisan](#tulisan) · [Kotak dan kartu](#kotak-dan-kartu) · [Foto dan benda](#foto-dan-benda) · [Data dan diagram](#data-dan-diagram) · [Navigasi](#navigasi) · [Efek](#efek) · [Benda bersama](#benda-bersama) · [Pola susunan](#pola-susunan) · [Aturan penting](#aturan-penting)

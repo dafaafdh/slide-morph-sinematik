@@ -40,7 +40,7 @@ Pertanyaan yang belum terjawab ditandai `[isi: jumlah responden]` di naskah. Jan
 
 ## Langkah 2: tulis naskah
 
-Tulis `naskah.md` lebih dulu, tanpa kode, lalu periksa dan perlihatkan kepada pengguna. Membetulkan teks di sini jauh lebih murah daripada setelah slide jadi.
+Tulis `naskah.md` lebih dulu (format lengkapnya di `naskah.md` pada folder ini), lalu periksa dan perlihatkan kepada pengguna. Membetulkan teks di sini jauh lebih murah daripada setelah slide jadi.
 
 ```
 ## Kondisi Awal Teluk
@@ -79,6 +79,8 @@ Aturan pendampingnya:
 - Sebut nama yang sebenarnya: alat, tempat, metode, tahun. "Random Forest" lebih baik daripada "model canggih".
 - Jumlah butir mengikuti isinya. Dua butir yang kuat tidak perlu ditambah butir ketiga supaya simetris.
 - Kepala papan yang sejajar memakai bentuk kata yang sejajar, tetapi isi papannya tidak perlu sama panjang.
+- Klaim tidak lebih luas daripada datanya. Bila yang disurvei 80 dari 412 rumah, tulis "51 dari 80 rumah membakar sampah", bukan "lebih dari separuh warga membakar sampah".
+- `sub` tetap berisi temuan pada slide saran dan penutup. "Saran kami untuk desa" hanya mengulang judul, sedangkan "Pembeli saset dan pengurus tetap paling mendesak" memberi tahu sesuatu.
 - Kekuatan klaim mengikuti bukti. Data pengamatan dibaca "berkaitan dengan", bukan "menyebabkan".
 - Satu istilah untuk satu hal dari awal sampai akhir. Jangan berganti "responden", "partisipan", dan "peserta" untuk orang yang sama.
 
@@ -123,7 +125,7 @@ Perhatikan bahwa versi kanan sering lebih pendek, tidak memuji diri sendiri, dan
 Catatan adalah kalimat yang benar-benar diucapkan, jadi tulis seperti orang bicara kepada penonton itu.
 
 - Mulai dari isinya. Hindari "Pada slide ini saya akan menjelaskan".
-- Jangan membacakan ulang slide. Tambahkan hal yang tidak tertulis: cara membaca grafik, alasan, kejadian di baliknya.
+- Jangan membacakan ulang slide, termasuk menyebut lagi semua angka di grafik satu per satu. Tambahkan hal yang tidak tertulis: cara membaca grafik, alasan, kejadian di baliknya.
 - Jelaskan istilah teknis dengan kata sehari-hari satu kali saja, di tempat istilah itu pertama muncul.
 - Kalimat pendek, 8 sampai 18 kata, dengan panjang yang bervariasi.
 - Tutup dengan jembatan hanya bila slide berikutnya memang menjawab sesuatu dari slide ini.

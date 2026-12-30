@@ -16,6 +16,7 @@ Skill untuk Claude dan AI lain yang membuat presentasi PowerPoint dengan transis
 - **Foto realistis.** Foto bisa memudar ke latar, berbentuk sapuan kuas, atau tampil satu layar penuh.
 - **Komponen siap pakai.** Kartu berpaku, papan, polaroid, benang, diagram alir, garis waktu, tabel, rumus LaTeX, bingkai laptop, dan kode QR.
 - **Navigasi.** Daftar isi yang bisa diklik, section PowerPoint, tombol ke lampiran, dan tombol lewati untuk demo langsung.
+- **Mudah diikuti AI yang lebih sederhana.** Instruksinya sembilan langkah dengan syarat selesai yang jelas, dan AI tidak perlu menulis kode.
 - **Teks berbasis fakta.** AI mengumpulkan angka, nama, dan temuan dari bahanmu dulu, menulis naskah, lalu memeriksanya dari ciri tulisan AI sebelum slide dirakit.
 - **Catatan pembicara** lengkap dengan perkiraan detik per slide.
 
@@ -86,15 +87,28 @@ python slide-morph-sinematik/scripts/contoh_deck.py contoh/aset hasil.pptx
 python contoh/galeri.py
 ```
 
-Satu slide ditulis seperti ini:
+Satu slide cukup ditulis sebagai teks biasa. Letak, foto, animasi, dan Morph diatur oleh perakit:
 
-```python
-@d.slide("fakta", "Hasil", "Temuan utama", foto=bawah("kota", y=3.0), detik=40, catatan="Sebut angka pertama, lalu beri jeda.")
-def _(k):
-    k.judul("Hasil Survei", "Tiga temuan dari 24 titik pengamatan")
-    k.deret_kartu(.9, 2.7, 11.5, 2.3, [("18%", "tutupan awal"), ("24", "titik"), ("1.200", "keluarga")], pin=True)
-    k.sumber("Sumber: laporan survei 2025, hlm. 12")
 ```
+## Kondisi Awal Teluk
+bagian: Latar Belakang
+sub: Karang rusak mengancam mata pencaharian warga
+detik: 40
+sumber: Laporan survei 2022, hlm. 12
+- 18% | tutupan karang hidup
+- 24 | titik penyelaman
+- 1.200 | keluarga nelayan
+catatan: Kami menyelam di 24 titik sebelum program dimulai.
+```
+
+```bash
+python slide-morph-sinematik/scripts/siapkan.py proyek          # membuat folder kerja dan contoh naskah
+cd proyek
+python ../slide-morph-sinematik/scripts/rakit.py naskah.md hasil.pptx --draf
+python ../slide-morph-sinematik/scripts/render.py hasil.pptx render
+```
+
+Tersedia 13 susunan slide, termasuk grafik batang, alur, jadwal, foto gantung, tabel, laptop, dan rumus. Perakit menolak naskah yang salah format atau berisi angka tanpa sumber, dan menyebutkan cara membetulkannya. Slide yang butuh bentuk khusus tetap bisa ditulis dengan Python.
 
 ## Memeriksa teks saja
 
@@ -112,7 +126,7 @@ Ia menandai kata kosong, kontras palsu, kalimat terlalu panjang, slide tanpa fak
 slide-morph-sinematik/     folder skill
   SKILL.md                 alur kerja dan pesan untuk pengguna baru
   references/              panduan penulisan, desain, aset, kerangka, fungsi, pemeriksaan
-  scripts/                 mesin slide, pencari foto, penghapus latar, pemeriksa teks dan tata letak
+  scripts/                 perakit naskah, mesin slide, pencari foto, penghapus latar, pemeriksa teks dan tata letak
   assets/burung/           maskot burung terbang
 contoh/                    dua PPT contoh beserta kode dan fotonya
 docs/media/                video dan gambar README
@@ -120,6 +134,7 @@ docs/media/                video dan gambar README
 
 | Panduan | Isinya |
 |---|---|
+| [naskah.md](slide-morph-sinematik/references/naskah.md) | Format naskah dan pilihan susunan slide |
 | [mesin.md](slide-morph-sinematik/references/mesin.md) | Semua fungsi, parameter, dan pola susunan slide |
 | [desain.md](slide-morph-sinematik/references/desain.md) | Warna, huruf, cara kerja Morph, dan nilai animasi |
 | [penulisan.md](slide-morph-sinematik/references/penulisan.md) | Mengumpulkan fakta, pola teks tiap elemen, dan ciri tulisan AI |
@@ -130,7 +145,7 @@ docs/media/                video dan gambar README
 ## Batasan
 
 - Contoh diuji di Windows dengan PowerPoint desktop. Mac dan Linux belum diuji.
-- Skrip `render.ps1` hanya berjalan di Windows yang memiliki PowerPoint. Cara lain untuk Mac dan Linux ada di [pemeriksaan.md](slide-morph-sinematik/references/pemeriksaan.md).
+- `render.py` memakai PowerPoint di Windows. Di Mac dan Linux ia memakai LibreOffice, tetapi bagian itu belum diuji. Rinciannya ada di [pemeriksaan.md](slide-morph-sinematik/references/pemeriksaan.md).
 - Transisi Morph belum diuji di Google Slides, Canva, dan LibreOffice.
 - Bila hurufnya tidak terpasang, PowerPoint menggantinya dan susunan teks bisa berubah.
 
