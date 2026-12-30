@@ -1,8 +1,8 @@
-# Isi, bahasa, dan waktu
+# Kerangka dan waktu
 
 ## Menghitung panjang
 
-Jumlah slide utama = menit × 60 / 42. Kurangi waktu demo langsung lebih dulu.
+Jumlah slide utama = menit × 60 / 42, sebagai batas atas. Deck di bawah 10 menit tidak wajib memakai slide daftar isi. Kurangi waktu demo langsung lebih dulu.
 
 | Waktu | Slide utama |
 |---|---|
@@ -26,19 +26,9 @@ Pakai susunan yang diminta institusi bila ada. Bila tidak:
 
 Nama bagian formal dan pendek, bukan kalimat ("Metode", bukan "Bagaimana kami melakukannya?").
 
-## Menulis di slide
+## Menulis teksnya
 
-- Judul berisi topik, satu baris keterangan berisi pesannya. Contoh: judul "Tutupan Karang Hidup", keterangan "Zona pemulihan naik, zona kontrol hampir tetap".
-- Papan paling banyak dua baris, kartu paling banyak sepuluh kata. Sekitar 60 kata per slide sudah terasa penuh.
-- Kalimat pendek dan spesifik dengan angka. Hindari kata yang tidak menambah isi: "sangat", "signifikan" tanpa uji statistik, "komprehensif", "inovatif".
-- Jangan menyambung gagasan dengan titik koma atau tanda pisah panjang; pecah menjadi dua kalimat.
-- Rentang angka memakai tanda pisah pendek (2020–2024), desimal memakai koma dalam bahasa Indonesia. Istilah asing dicetak miring lewat `istilah_asing`.
-- Rumus lewat LaTeX, dengan arti setiap lambang tertulis di bawahnya.
-- Setiap angka diberi sumber pada slide yang sama.
-
-## Catatan pembicara
-
-Setiap slide punya 2 sampai 4 kalimat yang bisa diucapkan, bukan salinan isi slide: hal yang ditekankan, cara membaca grafik, dan jembatan ke slide berikutnya. Jelaskan istilah teknis dengan bahasa sehari-hari di sini. Mesin menambahkan perkiraan detiknya.
+Ikuti `penulisan.md`. Setiap angka diberi sumber pada slide yang sama lewat `k.sumber`. Rumus ditulis lewat LaTeX dengan arti setiap lambang di bawahnya. Istilah asing didaftarkan di `istilah_asing` supaya miring otomatis.
 
 ## Lampiran
 

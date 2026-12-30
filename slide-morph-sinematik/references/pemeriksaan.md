@@ -5,7 +5,7 @@
 1. `simpan` dan `periksa.py` tanpa PERHATIAN yang belum dijelaskan.
 2. Setiap slide dilihat dari hasil render, bukan dibayangkan dari kode. Cari: kata terpotong, tulisan di atas foto ramai, objek foto menabrak judul, benda bertumpuk, ruang kosong yang timpang, foto yang tepinya terpotong lurus.
 3. Slide bersebelahan tidak memakai foto dan susunan yang sama.
-4. Angka dicocokkan ulang dengan bahan pengguna.
+4. Angka dicocokkan ulang dengan `fakta.md`, dan `periksa_teks.py` tidak menandai apa pun yang belum dibaca ulang.
 5. Semua tombol menuju slide yang benar, termasuk tombol lewati.
 6. Jumlah menit sesuai waktu yang tersedia.
 7. Tidak ada data pribadi yang belum disetujui: `python periksa.py hasil.pptx "kata yang dilarang"`.

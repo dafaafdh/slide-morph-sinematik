@@ -37,4 +37,6 @@ for i, s in enumerate(S, 1):
     semua = " ".join([n]+[q.text_frame.text for q in s.shapes if q.has_text_frame])
     for k in sys.argv[2:]:
         if k.lower() in semua.lower(): M.append(f"{i}: memuat '{k}'")
-print(f"{len(S)} slide, {detik/60:.1f} menit menurut catatan"); print("\n".join("PERHATIAN "+m for m in M) or "tidak ada masalah")
+print(f"{len(S)} slide, {detik/60:.1f} menit menurut catatan"); print("\n".join("PERHATIAN "+m for m in M) or "tata letak: tidak ada masalah")
+from periksa_teks import laporan
+laporan(sys.argv[1])

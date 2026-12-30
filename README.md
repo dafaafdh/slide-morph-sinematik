@@ -16,6 +16,7 @@ Skill untuk Claude dan AI lain yang membuat presentasi PowerPoint dengan transis
 - **Foto realistis.** Foto bisa memudar ke latar, berbentuk sapuan kuas, atau tampil satu layar penuh.
 - **Komponen siap pakai.** Kartu berpaku, papan, polaroid, benang, diagram alir, garis waktu, tabel, rumus LaTeX, bingkai laptop, dan kode QR.
 - **Navigasi.** Daftar isi yang bisa diklik, section PowerPoint, tombol ke lampiran, dan tombol lewati untuk demo langsung.
+- **Teks berbasis fakta.** AI mengumpulkan angka, nama, dan temuan dari bahanmu dulu, menulis naskah, lalu memeriksanya dari ciri tulisan AI sebelum slide dirakit.
 - **Catatan pembicara** lengkap dengan perkiraan detik per slide.
 
 | | |
@@ -59,9 +60,13 @@ Skill akan menanyakan ini saat pertama dipakai.
 | Topik, tujuan, dan penonton | Suasana foto dan benda untuk maskot |
 | Bahan isi: laporan, catatan, atau data | Foto sendiri dan tangkapan layar |
 | Lama presentasi | Izin mengunduh foto berlisensi bebas |
+| | Cerita di balik angka: hasil di luar dugaan, alasan, dan kendala |
+| | Contoh tulisanmu, supaya gayanya mengikuti kamu |
 | | Warna, logo, dan contoh gaya |
 | | Susunan bagian yang diwajibkan |
 | | Tautan bila ada demo langsung |
+
+**Bahan isi paling menentukan mutu teksnya.** Dengan laporan atau data, slide berisi angka dan temuanmu. Kalau hanya memberi topik, AI akan bertanya dulu beberapa fakta. Jawab dengan angka dan kejadian nyata supaya kalimatnya tidak umum.
 
 Perangkat yang dibutuhkan:
 
@@ -91,13 +96,23 @@ def _(k):
     k.sumber("Sumber: laporan survei 2025, hlm. 12")
 ```
 
+## Memeriksa teks saja
+
+Pemeriksa teks bisa dipakai pada PPT apa pun, tidak harus buatan skill ini.
+
+```bash
+python slide-morph-sinematik/scripts/periksa_teks.py presentasi.pptx
+```
+
+Ia menandai kata kosong, kontras palsu, kalimat terlalu panjang, slide tanpa fakta, angka yang tidak ada di catatan fakta, dan catatan yang hanya membacakan slide. Untuk PPT di luar skill ini, judul dan isi bisa tercampur dalam laporannya. Lolos pemeriksaan belum berarti teksnya bagus, jadi tetap baca sendiri.
+
 ## Isi repositori
 
 ```
 slide-morph-sinematik/     folder skill
   SKILL.md                 alur kerja dan pesan untuk pengguna baru
-  references/              panduan desain, gerak, aset, isi, fungsi, pemeriksaan
-  scripts/                 mesin slide, pencari foto, penghapus latar, pemeriksa
+  references/              panduan penulisan, desain, aset, kerangka, fungsi, pemeriksaan
+  scripts/                 mesin slide, pencari foto, penghapus latar, pemeriksa teks dan tata letak
   assets/burung/           maskot burung terbang
 contoh/                    dua PPT contoh beserta kode dan fotonya
 docs/media/                video dan gambar README
@@ -107,8 +122,9 @@ docs/media/                video dan gambar README
 |---|---|
 | [mesin.md](slide-morph-sinematik/references/mesin.md) | Semua fungsi, parameter, dan pola susunan slide |
 | [desain.md](slide-morph-sinematik/references/desain.md) | Warna, huruf, cara kerja Morph, dan nilai animasi |
+| [penulisan.md](slide-morph-sinematik/references/penulisan.md) | Mengumpulkan fakta, pola teks tiap elemen, dan ciri tulisan AI |
 | [aset.md](slide-morph-sinematik/references/aset.md) | Mencari foto, lisensi, menghapus latar, maskot |
-| [isi.md](slide-morph-sinematik/references/isi.md) | Susunan bagian, bahasa, dan perhitungan waktu |
+| [isi.md](slide-morph-sinematik/references/isi.md) | Susunan bagian dan perhitungan waktu |
 | [pemeriksaan.md](slide-morph-sinematik/references/pemeriksaan.md) | Daftar periksa dan masalah yang sering muncul |
 
 ## Batasan
